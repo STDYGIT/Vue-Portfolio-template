@@ -1,0 +1,10 @@
+services:
+  backend:
+    image: ${DOCKER_IMAGE:-portfolio-backend}
+    build: .
+    container_name: portfolio-backend
+    ports:
+      - "5002:5002"
+    env_file:
+      - .env
+    restart: unless-stopped

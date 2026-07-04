@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  /* Default Dark (Neovim Inspired) */
+  --bg: #0a0a0a;
+  --text: #ffffff;
+  --text-dim: #d1d1d6;
+  --muted: #52525b;
+  --accent: #7F77DD;
+  --success: #1D9E75;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='monokai'] {
+  --bg: #1a1a1a;
+  --text: #ffffff;
+  --text-dim: #e2e2e2;
+  --muted: #49483e;
+  --accent: #f92672;
+  --success: #a6e22e;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='slate'] {
+  --bg: #0f172a;
+  --text: #f8fafc;
+  --text-dim: #cbd5e1;
+  --muted: #64748b;
+  --accent: #38bdf8;
+  --success: #2dd4bf;
+  --card-bg: rgba(56, 189, 248, 0.03);
+  --border: rgba(56, 189, 248, 0.15);
+}
+
+@theme {
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --color-primary: var(--accent);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-dim);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Global Grid Texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+[data-theme='slate']::before {
+  background-image: 
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 7rem 0;
+  background-color: transparent !important;
+}
+
+.section-compact {
+  padding: 4rem 0;
+}
+
+.section-label-gap {
+  margin-bottom: 1.5rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+input, textarea, button {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+button.font-mono {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+.bg-theme { background-color: var(--bg); }
+.text-theme { color: var(--text); }
+.text-theme-dim { color: var(--text-dim); }
+.border-theme { border-color: var(--border); }
+.bg-theme-card { background-color: var(--card-bg); }
